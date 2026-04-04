@@ -168,7 +168,7 @@ export default function Home() {
         <h2 className="text-3xl font-bold mb-3">Starts free. Scales with you.</h2>
         <p className="text-indigo-100 max-w-xl mx-auto mb-6">
           From individual tutors to multi-city chains. Free plan for up to 50 students.
-          Paid plans from <strong>Rs 999/month</strong> — a fraction of what competitors charge.
+          Paid plans from <strong>Rs 299/month</strong> — a fraction of what competitors charge.
         </p>
         <a href="#signup" className="inline-block bg-white text-indigo-700 font-semibold px-6 py-3 rounded-xl hover:bg-indigo-50 transition">
           Get early access pricing →
