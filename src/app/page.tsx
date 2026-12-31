@@ -64,44 +64,33 @@ const problems = [
 
 export default function Home() {
   const [form, setForm] = useState({ name: '', email: '', institute_name: '', city: '', role: '' })
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const [errorMsg, setErrorMsg] = useState('')
+  const [submitted, setSubmitted] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Demo only: the form is validated by the browser, and nothing is sent or stored.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setStatus('loading')
-    setErrorMsg('')
-
-    const res = await fetch('/api/signup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
-    })
-    const data = await res.json()
-
-    if (res.ok) {
-      setStatus('success')
-    } else {
-      setStatus('error')
-      setErrorMsg(data.error || 'Something went wrong.')
-    }
+    setSubmitted(true)
   }
 
   return (
     <main className="min-h-screen bg-white text-gray-900 font-sans">
 
+      <p className="bg-amber-50 border-b border-amber-200 text-amber-900 text-sm text-center px-6 py-2">
+        Concept project. CoachOS is not a live product, and the form does not send or store anything.
+      </p>
+
       {/* ── NAV ── */}
       <nav className="border-b border-gray-100 px-6 py-4 flex justify-between items-center max-w-6xl mx-auto">
         <span className="font-bold text-xl text-indigo-700">CoachOS</span>
         <a href="#signup" className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition">
-          Get Early Access
+          Try the Demo Form
         </a>
       </nav>
 
       {/* ── HERO ── */}
       <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
         <div className="inline-block bg-indigo-50 text-indigo-700 text-sm font-medium px-4 py-1.5 rounded-full mb-6">
-          Built for India's Rs 60,000+ Cr coaching industry
+          Built for India&apos;s Rs 60,000+ Cr coaching industry
         </div>
         <h1 className="text-5xl font-bold leading-tight mb-6 text-gray-900">
           The operating system for<br />
@@ -115,9 +104,9 @@ export default function Home() {
           href="#signup"
           className="inline-block bg-indigo-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-indigo-700 transition shadow-lg"
         >
-          Join the waitlist — it's free
+          Try the waitlist demo
         </a>
-        <p className="text-sm text-gray-400 mt-4">No credit card. No commitment. Just early access.</p>
+        <p className="text-sm text-gray-400 mt-4">A front-end demo. No details are collected.</p>
       </section>
 
       {/* ── PROBLEM ── */}
@@ -168,10 +157,10 @@ export default function Home() {
         <h2 className="text-3xl font-bold mb-3">Starts free. Scales with you.</h2>
         <p className="text-indigo-100 max-w-xl mx-auto mb-6">
           From individual tutors to multi-city chains. Free plan for up to 50 students.
-          Paid plans from <strong>Rs 299/month</strong> — a fraction of what competitors charge.
+          Planned pricing from <strong>Rs 299/month</strong>.
         </p>
         <a href="#signup" className="inline-block bg-white text-indigo-700 font-semibold px-6 py-3 rounded-xl hover:bg-indigo-50 transition">
-          Get early access pricing →
+          Try the demo form →
         </a>
       </section>
 
@@ -179,14 +168,14 @@ export default function Home() {
       <section id="signup" className="py-20 max-w-xl mx-auto px-6">
         <h2 className="text-3xl font-bold text-center mb-2">Join the waitlist</h2>
         <p className="text-center text-gray-500 mb-10">
-          We're onboarding early institutes first. Sign up to get early access and shape what we build.
+          This form shows how sign-up would work. Your details stay in your browser.
         </p>
 
-        {status === 'success' ? (
+        {submitted ? (
           <div className="bg-green-50 border border-green-200 rounded-2xl p-10 text-center">
             <div className="text-4xl mb-4">🎉</div>
-            <h3 className="text-xl font-bold text-green-800 mb-2">You're on the list!</h3>
-            <p className="text-green-700 text-sm">We'll reach out soon with early access details. Thank you for your interest.</p>
+            <h3 className="text-xl font-bold text-green-800 mb-2">Demo complete</h3>
+            <p className="text-green-700 text-sm">In a live product, you would now be on the waitlist. Nothing was sent or stored.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 bg-gray-50 border border-gray-200 rounded-2xl p-8">
@@ -249,25 +238,20 @@ export default function Home() {
               </div>
             </div>
 
-            {status === 'error' && (
-              <p className="text-red-600 text-sm">{errorMsg}</p>
-            )}
-
             <button
               type="submit"
-              disabled={status === 'loading'}
-              className="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition disabled:opacity-60"
+              className="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition"
             >
-              {status === 'loading' ? 'Submitting...' : 'Request early access →'}
+              Submit demo form →
             </button>
-            <p className="text-xs text-gray-400 text-center">No spam, ever. We'll only reach out about early access.</p>
+            <p className="text-xs text-gray-400 text-center">Demo only. Nothing is sent or stored.</p>
           </form>
         )}
       </section>
 
       {/* ── FOOTER ── */}
       <footer className="border-t border-gray-100 py-8 text-center text-sm text-gray-400">
-        © {new Date().getFullYear()} CoachOS. Built for India's coaching institutes.
+        © {new Date().getFullYear()} CoachOS, a concept project by Harshmohan Kulkarni.
       </footer>
     </main>
   )
