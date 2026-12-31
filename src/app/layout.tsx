@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CoachOS | Concept platform for coaching institutes",
-  description: "A concept landing page for coaching institute software, built with Next.js, TypeScript and Tailwind CSS.",
+  title: "CoachOS | Prototype for coaching institutes",
+  description: "A prototype landing page for coaching institute software, built with Next.js, TypeScript and Tailwind CSS.",
 };
 
 export default function RootLayout({

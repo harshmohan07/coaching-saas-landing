@@ -75,10 +75,6 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-white text-gray-900 font-sans">
 
-      <p className="bg-amber-50 border-b border-amber-200 text-amber-900 text-sm text-center px-6 py-2">
-        Concept project. CoachOS is not a live product, and the form does not send or store anything.
-      </p>
-
       {/* ── NAV ── */}
       <nav className="border-b border-gray-100 px-6 py-4 flex justify-between items-center max-w-6xl mx-auto">
         <span className="font-bold text-xl text-indigo-700">CoachOS</span>
@@ -106,7 +102,7 @@ export default function Home() {
         >
           Try the waitlist demo
         </a>
-        <p className="text-sm text-gray-400 mt-4">A front-end demo. No details are collected.</p>
+        <p className="text-sm text-gray-400 mt-4">Prototype. No details are collected.</p>
       </section>
 
       {/* ── PROBLEM ── */}
@@ -251,7 +247,7 @@ export default function Home() {
 
       {/* ── FOOTER ── */}
       <footer className="border-t border-gray-100 py-8 text-center text-sm text-gray-400">
-        © {new Date().getFullYear()} CoachOS, a concept project by Harshmohan Kulkarni.
+        © {new Date().getFullYear()} CoachOS, a prototype by Harshmohan Kulkarni.
       </footer>
     </main>
   )

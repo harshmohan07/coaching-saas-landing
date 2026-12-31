@@ -1,8 +1,8 @@
 # CoachOS landing page
 
-A responsive landing page for CoachOS, a **concept** platform for coaching institutes in India. It presents the problem, four product modules, planned pricing and a waitlist form.
+A responsive landing page for CoachOS, a **prototype** platform for coaching institutes in India. It presents the problem, four product modules, planned pricing and a waitlist form.
 
-> This is a front-end demo, not a live product. The form does not send or store anything.
+> This is a front-end prototype, not a live product. The form does not send or store anything.
 
 ## Built with
 
